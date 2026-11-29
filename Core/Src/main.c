@@ -122,6 +122,8 @@ int main(void) {
 	uint32_t telemetry_dt_ms; // time interval for telemetry
 	uint32_t current_time;
 
+	// MPU6050_CheckInitialization(&imu);
+
 	HAL_StatusTypeDef status;
 	status = MPU6050_Init(&imu);
 	while(status != HAL_OK) {
@@ -130,8 +132,6 @@ int main(void) {
 		printf("MPU initialization failed, retrying\r\n");
 		status = MPU6050_Init(&imu);
 	}
-
-	MPU6050_CheckInitialization(&imu);
 
 	status = MPU6050_CalibrateGyro(&imu);
 	while(status != HAL_OK) {
@@ -152,7 +152,7 @@ int main(void) {
 	uint32_t previousFusionTime = 0;
 	uint32_t previousTelemetryTime = 0;
 
-	test_IMU_Identification(&imu);
+	// test_IMU_Identification(&imu);
 
 	//main loop
 	while (1) {
@@ -175,10 +175,15 @@ int main(void) {
 		}
 
 		if(telemetry_dt_ms >= TELEMETRY_PERIOD) {
-			printf("T: %lu\r\n\r\n"
+			/*printf("T: %lu\r\n\r\n"
 				"Roll: %.2f\r\n"
 				"Pitch: %.2f\r\n",
-			current_time, attitude.roll_deg, attitude.pitch_deg);
+			current_time, attitude.roll_deg, attitude.pitch_deg); */
+
+			printf("Accel X: %.2f\r\n"
+				"Accel Y: %.2f\r\n"
+				"Accel Z: %.2f\r\n\r\n",
+			imu.data.accel_x_g, imu.data.accel_y_g, imu.data.accel_z_g);
 
 			previousTelemetryTime += TELEMETRY_PERIOD;
 		}
