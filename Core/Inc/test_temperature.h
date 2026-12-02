@@ -4,8 +4,9 @@
 #include "mpu6050.h"
 
 #define TEMP_TEST_ITERS 1000
+#define MAX_READ_ERRORS 10
 
-void Test_Temperature(MPU6050 *imu, float temp_arr[], int temp_arr_size);
+void Test_Temperature(MPU6050 *imu, float temp_arr[], size_t len);
 
 #endif
 
