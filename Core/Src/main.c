@@ -175,15 +175,16 @@ int main(void) {
 		}
 
 		if(telemetry_dt_ms >= TELEMETRY_PERIOD) {
-			/*printf("T: %lu\r\n\r\n"
+			printf("T: %lu\r\n\r\n"
 				"Roll: %.2f\r\n"
 				"Pitch: %.2f\r\n",
-			current_time, attitude.roll_deg, attitude.pitch_deg); */
+			current_time, attitude.roll_deg, attitude.pitch_deg);
 
-			printf("Accel X: %.2f\r\n"
+			/*printf("Accel X: %.2f\r\n"
 				"Accel Y: %.2f\r\n"
 				"Accel Z: %.2f\r\n\r\n",
 			imu.data.accel_x_g, imu.data.accel_y_g, imu.data.accel_z_g);
+			*/
 
 			previousTelemetryTime += TELEMETRY_PERIOD;
 		}

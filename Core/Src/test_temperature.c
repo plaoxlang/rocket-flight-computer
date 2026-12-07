@@ -13,14 +13,14 @@ HAL_StatusTypeDef Test_Temperature(MPU6050 *imu, float temp_arr[], size_t len) {
                 printf("Too many consecutive read errors, aborting\r\n");
                 return status;
             }
+
             HAL_Delay(10);
             continue;
         }
-
-        consecutive_errors = 0;
-        temp_arr[i++] = imu->data.temperature_c;
-        HAL_Delay(10);
-
-        return HAL_OK;
+    	consecutive_errors = 0;
+    	temp_arr[i++] = imu->data.temperature_c;
+    	HAL_Delay(10);
     }
+
+	return HAL_OK;
 }
